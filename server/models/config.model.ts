@@ -121,8 +121,8 @@ schema.virtual('description')
         const license = this.parts.find((p: IPart) => p.item.article.match(/-LCS-/))
         const lcs = {
             'NMB-LCS-BASE': 'Base License;',
-            'NMB-LCS-ENTPKG': 'Enterprise License;',
-            'NMB-LCS-DCTPKG': 'Data-Center License;'
+            'NMB-LCS-GR-230-ENTPKG': 'Enterprise License;',
+            'NMB-LCS-GR-230-DCTPKG': 'Data-Center License;'
         }
         const polki = this.parts.find((p: IPart) => p.item.article.match(/-JBD-|-EF-/))
         const cache = this.parts.find((p: IPart) => p.item.article.match(/-CH-/))
@@ -171,7 +171,7 @@ schema.virtual('description')
         return platform +'; ' + expStr.join('/') + `${expStr.length ? '; ':''}`
             + (polki ? `${polki.count} * ${polki.item.desc}; ` : '')
             + (cache ? `${cache.count} * ${cache.item.desc} (Coffer); ` : '')
-            + disksStr
+            + disksStr + ' '
             //+ platform[2] + '; '
             + (lcs[license?.item.article as keyof typeof lcs]||'') + ' '
             + (this.nrDiskService ? 'Невозврат неисправных накопителей; ' : '')
