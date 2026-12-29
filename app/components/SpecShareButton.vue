@@ -10,7 +10,7 @@ async function shareSpec() {
 
 <template lang="pug">
   q-btn(icon="mdi-share")
-    q-tooltip Клонировать спецификацию
+    q-tooltip Поделиться спецификацией
     q-popup-proxy
       q-input(type="textarea" v-model="emails" placeholder="Через запятую")
       q-btn(@click.stop="shareSpec()") Поделиться
