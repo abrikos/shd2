@@ -122,7 +122,7 @@ async function excelConf(worksheet: Excel.Worksheet, confidential: boolean, conf
         price: 0
     })
     // console.log('ffffffff', spec.platform.price)
-    platformRow.getCell('count').value = {formula: `C${configRow.number}`};
+    //platformRow.getCell('count').value = {formula: `C${configRow.number}`};
     const partNumbers = [platformRow.number]
     platformRow.getCell('sum').value = {formula: `C${platformRow.number}*D${platformRow.number}`};
     platformRow.getCell('desc').alignment = {vertical: 'middle', wrapText: true}
@@ -140,7 +140,7 @@ async function excelConf(worksheet: Excel.Worksheet, confidential: boolean, conf
             count: part.count,
             //price: part.item.priceDdp
         })
-        partRow.getCell('count').value = {formula: `C${configRow.number}*${part.count}`};
+        //partRow.getCell('count').value = {formula: `C${configRow.number}*${part.count}`};
         partRow.getCell('sum').value = {formula: `C${partRow.number}*D${partRow.number}`};
         if (confidential) {
             confidentialCells(partRow, part.item.price, config)
@@ -160,7 +160,7 @@ async function excelConf(worksheet: Excel.Worksheet, confidential: boolean, conf
             price: config.priceStartup * 100 / config.platform.coefficientGpl,
             desc: 'Installation and Startup Service'
         })
-        startupRow.getCell('count').value = {formula: `C${configRow.number}`};
+        //startupRow.getCell('count').value = {formula: `C${configRow.number}`};
         startupRow.getCell('sum').value = {formula: `C${startupRow.number}*D${startupRow.number} * (1 - E${startupRow.number}/100)`};
         if (confidential) {
             confidentialCells(startupRow, config.priceStartup, config)
@@ -180,7 +180,7 @@ async function excelConf(worksheet: Excel.Worksheet, confidential: boolean, conf
             percent: {formula: `E${configRow.number}`},
             desc: 'Невозврат неисправных накопителей'
         })
-        nrRow.getCell('count').value = {formula: `C${configRow.number}`};
+        //nrRow.getCell('count').value = {formula: `C${configRow.number}`};
         nrRow.getCell('sum').value = {formula: `C${nrRow.number}*D${nrRow.number}  * (1 - E${nrRow.number}/100)`};
         if (confidential) {
             confidentialCells(nrRow, config.priceNr, config)
@@ -225,8 +225,8 @@ async function excelConf(worksheet: Excel.Worksheet, confidential: boolean, conf
     //partNumbers.push(serviceRow.number);
 
 
-    configRow.getCell('ddp').value = confidential ? {formula: `SUM(I${partNumbers[0]}:I${partNumbers[partNumbers.length - 2]})`} : ''
-    configRow.getCell('gpl').value = confidential ? {formula: `SUM(K${partNumbers[0]}:K${partNumbers[partNumbers.length - 2]})`} : ''
+    configRow.getCell('ddp').value = confidential ? {formula: `SUM(I${partNumbers[0]}:I${partNumbers[partNumbers.length - 2]}) * C${configRow.number}`} : ''
+    configRow.getCell('gpl').value = confidential ? {formula: `SUM(K${partNumbers[0]}:K${partNumbers[partNumbers.length - 2]}) * C${configRow.number}`} : ''
     configRow.getCell('price').value = config.priceTotalGpl - (config.priceStartup + config.priceNr + config.priceService) * 100 / config.platform.coefficientGpl
 
     const withServiceRow = worksheet.addRow({
