@@ -17,7 +17,7 @@ router.get('/items', defineEventHandler(async (event) => {
 
 router.get('/list', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     return ConfigModel.find({user}).sort({createdAt: -1}).populate(ConfigModel.getPopulation())
 }))
 
@@ -28,7 +28,7 @@ router.get('/platform/:_id', defineEventHandler(async (event) => {
 
 router.get('/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     const filter = user.isAdmin ? {_id} : {_id, user}
     return ConfigModel.findOne(filter).populate(ConfigModel.getPopulation())
@@ -48,7 +48,7 @@ router.delete('/delete/:_id', defineEventHandler(async (event) => {
 
 router.put('/update', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id, ...rest} = await readBody(event)
     const config = await ConfigModel.findOne({_id, user}).populate(ConfigModel.getPopulation())
     if (!config) throw createError({statusCode: 404, message: 'Конфигурация не найдена'})
@@ -69,7 +69,7 @@ router.put('/update', defineEventHandler(async (event) => {
 //ItemModel.find({article:'NMB-CH-NV3841U2'}).then(console.log);
 router.post('/create', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const body = await readBody(event)
     const platform = await PlatformModel.findById(body.platform)
     if (!platform) throw createError({statusCode: 406, message: 'Платформа не найдена'})
@@ -114,7 +114,7 @@ async function dctPkgAutomation(config: IConfig) {
 
 router.post('/part/add/:cid', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {cid} = event.context.params as Record<string, string>
     const config = await ConfigModel.findById(cid).populate(ConfigModel.getPopulation())
     if (!config) throw createError({statusCode: 404, message: 'Конфигурация не найдена'})

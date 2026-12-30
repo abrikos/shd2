@@ -87,7 +87,7 @@ router.get('/:_id/toggle-admin', defineEventHandler(async (event) => {
 router.post('/update', defineEventHandler(async (event) => {
     const bodyUser = await readBody(event)
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const found = await User.findById(user.id)
     if (!found) throw createError({statusCode: 403, message: 'STRANGE: user not found: ' + user.id,})
     if (!validateEmail(bodyUser.email)) throw createError({statusCode: 403, message: 'Wrong email'})
@@ -109,7 +109,7 @@ router.post('/update', defineEventHandler(async (event) => {
 router.post('/password', defineEventHandler(async (event) => {
     const {password, password2} = await readBody(event)
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён',})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     if (password && password === password2) {
         user.password = password
         await user.save()

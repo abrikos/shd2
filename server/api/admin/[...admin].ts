@@ -61,6 +61,13 @@ router.post('/user/update/:_id', defineEventHandler(async (event) => {
     return user
 }))
 
+router.get('/specs', defineEventHandler(async (event) => {
+    const user = event.context.user
+    checkAdmin(user)
+    return SpecModel.find().sort({createdAt:-1}).populate({path: 'user', select:'email'})
+}))
+
+
 router.post('/user/create', defineEventHandler(async (event) => {
     checkAdmin(event.context.user)
     await logAction(event)

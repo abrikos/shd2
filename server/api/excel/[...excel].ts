@@ -10,7 +10,7 @@ const router = createRouter()
 
 router.get('/spec/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён',})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     const {confidential} = getQuery(event)
     const filter = user.isAdmin ? {_id} : {_id, user}
@@ -32,5 +32,5 @@ async function test() {
     fs.writeFileSync(fileName, buffer);
 }
 
-test();
+//test();
 export default useBase('/api/excel', router.handler)

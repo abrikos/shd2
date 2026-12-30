@@ -46,7 +46,7 @@ router.post('/share/:_id', defineEventHandler(async (event) => {
 
 router.get('/clone/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     const spec = await SpecModel.findById(_id).populate(population)
     if (!spec) throw createError({statusCode: 404, message: 'Spec not found'})
@@ -55,7 +55,7 @@ router.get('/clone/:_id', defineEventHandler(async (event) => {
 
 router.get('/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     const spec = await SpecModel.findById(_id).populate(population)
     if (!spec) throw createError({statusCode: 404, message: 'Spec not found'})
@@ -64,20 +64,20 @@ router.get('/:_id', defineEventHandler(async (event) => {
 
 router.delete('/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     return SpecModel.findOneAndDelete({_id, user})
 }))
 
 router.get('/list/user', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     return SpecModel.find({user}).populate(population)
 }))
 
 router.patch('/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const body = await readBody(event)
     const {_id} = event.context.params as Record<string, string>
     return SpecModel.findByIdAndUpdate(_id, {name: body.name})
@@ -85,7 +85,7 @@ router.patch('/:_id', defineEventHandler(async (event) => {
 
 router.get('/create/:_id', defineEventHandler(async (event) => {
     const user = event.context.user
-    if (!user) throw createError({statusCode: 403, message: 'Доступ запрещён'})
+    if (!user) throw createError({statusCode: 401, message: 'Требуется аутентификация'})
     const {_id} = event.context.params as Record<string, string>
     const conf = await ConfigModel.findById(_id)
     if (!conf) throw createError({statusCode: 404, message: 'Configuration not found'})
